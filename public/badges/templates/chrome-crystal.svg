@@ -1,0 +1,44 @@
+<!-- TEMPLATE NAME: Chrome Crystal + THEME: chrome -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title-chromecrystal">
+  <title id="title-chromecrystal">Chrome Crystal Badge</title>
+  <defs>
+    <linearGradient id="g-chrome" x1="0" x2="1">
+      <stop offset="0%" stop-color="#fff"/>
+      <stop offset="40%" stop-color="{{COLOR_PRIMARY}}"/>
+      <stop offset="100%" stop-color="#cfcfcf"/>
+    </linearGradient>
+    <filter id="f-gleam">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style><![CDATA[
+      .cbig { font: 800 26px/1 'Segoe UI', sans-serif; fill: #111; }
+      .csub { font: 600 14px/1 'Segoe UI', sans-serif; fill: rgba(0,0,0,0.6); }
+    ]]></style>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#f6f8fa"/>
+
+  <g transform="translate(80,30)">
+    <polygon points="160,0 300,120 240,220 80,220 20,120" fill="url(#g-chrome)" stroke="{{COLOR_PRIMARY}}" stroke-width="2" filter="url(#f-gleam)"/>
+    <polygon points="160,12 260,120 170,200 80,120" fill="rgba(255,255,255,0.35)"/>
+    <text x="160" y="64" text-anchor="middle" class="cbig">{{USERNAME}}</text>
+    <text x="160" y="92" text-anchor="middle" class="csub">Level {{LEVEL}} • {{XP}} XP • Rank {{RANK}}</text>
+
+    <g transform="translate(160,160)">
+      <circle r="36" fill="#fff" stroke="rgba(0,0,0,0.06)" stroke-width="8"/>
+      <circle r="36" fill="none" stroke="{{COLOR_PRIMARY}}" stroke-width="8"
+        stroke-dasharray="{{PROGRESS_PERCENT}} 100" transform="rotate(-90)"/>
+      <text x="0" y="6" text-anchor="middle" font-size="12" fill="#333">{{PROGRESS_PERCENT}}%</text>
+    </g>
+  </g>
+
+  <g transform="translate(420,40)">
+    <rect width="180" height="180" rx="12" fill="#fbfbfc" stroke="rgba(0,0,0,0.04)"/>
+    <g fill="rgba(0,0,0,0.04)">
+      <rect x="10" y="10" width="8" height="8"/><rect x="24" y="10" width="8" height="8"/>
+      <rect x="10" y="24" width="8" height="8"/>
+    </g>
+    <text x="90" y="110" text-anchor="middle" font-size="12" fill="#888">CHROME CRYSTAL</text>
+  </g>
+</svg>

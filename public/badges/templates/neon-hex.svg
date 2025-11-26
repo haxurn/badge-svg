@@ -1,0 +1,59 @@
+<!-- TEMPLATE NAME: Neon Hex + THEME: neon -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title-neonhex">
+  <title id="title-neonhex">Neon Hex Badge</title>
+  <defs>
+    <linearGradient id="g-primary" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{{COLOR_PRIMARY}}" />
+      <stop offset="100%" stop-color="{{COLOR_GLOW}}" />
+    </linearGradient>
+    <filter id="f-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="p-grid" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="rgba(0,0,0,0)" />
+      <path d="M8 0 L0 0 0 8" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+    <style><![CDATA[
+      .label { font: 700 20px/1 'Segoe UI', Roboto, sans-serif; fill: #fff; letter-spacing:0.5px;}
+      .username { font: 600 28px/1 'Segoe UI', Roboto, sans-serif; fill: #fff; }
+      .stat { font: 500 16px/1 'Segoe UI', Roboto, sans-serif; fill: #dff; }
+      .small { font: 400 12px/1 'Segoe UI', Roboto, sans-serif; fill: #bde; }
+    ]]></style>
+  </defs>
+
+  <rect width="100%" height="100%" fill="black"/>
+  <rect x="10" y="10" width="580" height="200" rx="16" fill="url(#p-grid)"/>
+
+  <g transform="translate(80,30)">
+      <polygon points="60,60 110,10 210,10 260,60 210,110 110,110"
+        fill="url(#g-primary)" stroke="{{COLOR_GLOW}}" stroke-width="6" filter="url(#f-glow)"/>
+      <polygon points="75,60 120,25 200,25 245,60 200,95 120,95"
+        fill="rgba(0,0,0,0.15)" stroke="{{COLOR_GLOW}}" stroke-width="2" opacity="0.5"/>
+      <g stroke="{{COLOR_GLOW}}" stroke-width="2" fill="none" opacity="0.35">
+        <path d="M110 60 L160 60 L210 40"/>
+        <path d="M180 90 L230 70"/>
+        <circle cx="120" cy="60" r="3" fill="{{COLOR_GLOW}}"/>
+        <circle cx="210" cy="40" r="3" fill="{{COLOR_GLOW}}"/>
+      </g>
+      <rect x="100" y="100" width="120" height="12" rx="6" fill="rgba(255,255,255,0.10)"/>
+      <rect x="100" y="100" width="{{PROGRESS_PERCENT}}" height="12" rx="6" fill="{{COLOR_GLOW}}"/>
+      <text x="160" y="120" text-anchor="middle" class="small" fill="{{COLOR_GLOW}}">{{PROGRESS_PERCENT}}%</text>
+      <text x="160" y="60" text-anchor="middle" class="label">Hacker</text>
+      <text x="160" y="80" text-anchor="middle" class="username">{{USERNAME}}</text>
+      <text x="160" y="140" text-anchor="middle" class="stat">LV: {{LEVEL}}  XP: {{XP}}  RANK: {{RANK}}</text>
+  </g>
+
+  <g transform="translate(300,40)">
+    <text x="0" y="24" class="label">Hacker</text>
+    <text x="0" y="60" class="username">{{USERNAME}}</text>
+    <text x="0" y="90" class="stat">Level: {{LEVEL}}  •  XP: {{XP}}  •  Rank: {{RANK}}</text>
+  </g>
+
+  <g stroke="{{COLOR_GLOW}}" stroke-opacity="0.18" stroke-width="3" fill="none">
+    <path d="M18 200 C120 120 240 260 582 40" stroke-linecap="round" />
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<!-- TEMPLATE NAME: Terminal Winged + THEME: terminal -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title-terminalwing">
+  <title id="title-terminalwing">Terminal Winged Badge</title>
+  <defs>
+    <linearGradient id="g-term" x1="0" x2="1">
+      <stop offset="0%" stop-color="#111"/>
+      <stop offset="100%" stop-color="{{COLOR_PRIMARY}}"/>
+    </linearGradient>
+    <filter id="f-wingglow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style><![CDATA[
+      .t-title { font: 800 16px/1 'Courier New', monospace; fill: #e6e6e6; }
+      .t-name { font: 800 28px/1 'Courier New', monospace; fill: {{COLOR_GLOW}}; }
+      .t-meta { font: 500 13px/1 'Courier New', monospace; fill: #bfbfbf; }
+    ]]></style>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#020202"/>
+
+  <g transform="translate(40,20)">
+    <g fill="none" stroke="{{COLOR_GLOW}}" stroke-width="2" stroke-linecap="round" opacity="0.18" filter="url(#f-wingglow)">
+      <path d="M40 100 C80 20 220 20 260 100"/>
+      <path d="M300 100 C340 20 480 20 520 100"/>
+      <path d="M60 120 C120 40 240 40 300 120"/>
+    </g>
+
+    <rect x="240" y="30" width="180" height="140" rx="12" fill="url(#g-term)" stroke="rgba(255,255,255,0.04)"/>
+    <text x="330" y="68" text-anchor="middle" class="t-title">TERMINAL OP</text>
+    <text x="330" y="106" text-anchor="middle" class="t-name">{{USERNAME}}</text>
+    <text x="330" y="136" text-anchor="middle" class="t-meta">LV {{LEVEL}} • XP {{XP}} • R {{RANK}}</text>
+
+    <g transform="translate(260,150)">
+      <g fill="rgba(255,255,255,0.06)">
+        <rect x="0" y="0" width="8" height="8"/><rect x="10" y="0" width="8" height="8"/>
+        <rect x="20" y="0" width="8" height="8"/><rect x="30" y="0" width="8" height="8"/>
+        <rect x="40" y="0" width="8" height="8"/><rect x="50" y="0" width="8" height="8"/>
+        <rect x="60" y="0" width="8" height="8"/><rect x="70" y="0" width="8" height="8"/>
+      </g>
+      <rect x="0" y="0" width="{{PROGRESS_PERCENT}}%" height="8" fill="{{COLOR_GLOW}}" rx="2"/>
+      <text x="90" y="12" font-size="12" fill="#9f9f9f">{{PROGRESS_PERCENT}}%</text>
+    </g>
+  </g>
+</svg>

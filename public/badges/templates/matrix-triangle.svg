@@ -1,0 +1,48 @@
+<!-- TEMPLATE NAME: Matrix Triangle + THEME: matrix -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 220" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title-matrixt">
+  <title id="title-matrixt">Matrix Triangle Badge</title>
+  <defs>
+    <linearGradient id="g-mat" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#00ff4c"/>
+      <stop offset="100%" stop-color="{{COLOR_PRIMARY}}"/>
+    </linearGradient>
+    <filter id="f-scan">
+      <feOffset dy="0" result="off"/>
+      <feGaussianBlur in="off" stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style><![CDATA[
+      .matrix { font: 700 20px/1 monospace; fill: #baffb8; }
+      .big { font: 800 34px/1 monospace; fill: #e6ffe6; }
+      .small { font: 500 12px/1 monospace; fill: #98ff98; }
+    ]]></style>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#001100"/>
+
+  <g transform="translate(40,20)">
+    <polygon points="150,0 300,240 0,240" fill="url(#g-mat)" stroke="{{COLOR_GLOW}}" stroke-width="2" filter="url(#f-scan)"/>
+    <polygon points="150,30 260,220 40,220" fill="rgba(0,0,0,0.48)"/>
+    <g fill="#00ff6a" font-family="monospace" font-size="10" opacity="0.12">
+      <text x="120" y="80">01001101 0100</text>
+      <text x="170" y="120">1010010</text>
+      <text x="80" y="160">11010101</text>
+    </g>
+
+    <text x="150" y="86" text-anchor="middle" class="big">{{USERNAME}}</text>
+    <text x="150" y="116" text-anchor="middle" class="matrix">LV {{LEVEL}}  •  {{XP}}XP</text>
+
+    <g fill="{{COLOR_GLOW}}" opacity="0.08">
+      <rect x="60" y="40" width="18" height="6"/>
+      <rect x="230" y="70" width="26" height="6"/>
+    </g>
+  </g>
+
+  <g transform="translate(340,20)">
+    <rect width="180" height="180" rx="10" fill="#071007" stroke="rgba(0,255,80,0.06)"/>
+    <text x="90" y="46" text-anchor="middle" class="matrix">RANK {{RANK}}</text>
+    <rect x="28" y="78" width="124" height="8" rx="4" fill="#003300"/>
+    <rect x="28" y="78" width="{{PROGRESS_PERCENT}}%" height="8" rx="4" fill="{{COLOR_PRIMARY}}"/>
+    <text x="90" y="106" text-anchor="middle" class="small">{{PROGRESS_PERCENT}}%</text>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<!-- TEMPLATE NAME: Cyber Shield + THEME: cyberpunk -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 220" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title-cybershield">
+  <title id="title-cybershield">Cyber Shield Badge</title>
+  <defs>
+    <linearGradient id="g-cp" x1="0" x2="1">
+      <stop offset="0%" stop-color="{{COLOR_PRIMARY}}"/>
+      <stop offset="100%" stop-color="#ff00b8"/>
+    </linearGradient>
+    <filter id="f-glitch">
+      <feTurbulence baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style><![CDATA[
+      .title { font: 700 18px/1 'Helvetica Neue', Arial, sans-serif; fill: #fff;}
+      .big { font: 700 30px/1 'Helvetica Neue', Arial, sans-serif; fill: #fff;}
+      .meta { font: 500 14px/1 monospace; fill: #ccf; }
+    ]]></style>
+  </defs>
+
+  <g transform="translate(40,10)">
+    <!-- Shield badge -->
+    <path d="M120 0 L220 40 L220 110 Q170 160 120 180 Q70 160 20 110 L20 40 Z"
+      fill="url(#g-cp)" stroke="{{COLOR_GLOW}}" stroke-width="7" filter="url(#f-glow)"/>
+    <path d="M120 20 L200 52 L200 98 Q160 138 120 156 Q80 138 40 98 L40 52 Z"
+      fill="rgba(0,0,0,0.18)" stroke="{{COLOR_GLOW}}" stroke-width="2" opacity="0.5"/>
+    <!-- Glitch stripes -->
+    <g opacity="0.22" filter="url(#f-glitch)" fill="{{COLOR_GLOW}}">
+      <rect x="60" y="40" width="20" height="6"/>
+      <rect x="88" y="60" width="24" height="6"/>
+      <rect x="130" y="80" width="60" height="6"/>
+    </g>
+    <!-- Badge label -->
+    <text x="120" y="48" text-anchor="middle" class="title">CYBER SHIELD</text>
+    <text x="120" y="84" text-anchor="middle" class="big">{{USERNAME}}</text>
+    <!-- Stats -->
+    <text x="120" y="116" text-anchor="middle" class="meta">LV: {{LEVEL}}  XP: {{XP}}  R: {{RANK}}</text>
+    <!-- Progress arc -->
+    <g transform="translate(120,100)">
+      <circle r="46" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="7"/>
+      <circle r="46" fill="none" stroke="{{COLOR_GLOW}}" stroke-width="7"
+        stroke-dasharray="{{PROGRESS_PERCENT}} 100" stroke-linecap="round" transform="rotate(-90)"/>
+      <text x="0" y="0" text-anchor="middle" font-size="14" fill="{{COLOR_GLOW}}">{{PROGRESS_PERCENT}}%</text>
+    </g>
+  </g>
+</svg>
